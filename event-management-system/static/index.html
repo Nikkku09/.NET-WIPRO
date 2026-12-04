@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <title>Gather — Event Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main id="root" aria-live="polite"></main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="event-dialog" class="dialog">
+      <form id="event-form" class="dialog-card">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">EVENT DETAILS</p>
+            <h2 id="event-dialog-title">Create an event</h2>
+          </div>
+          <button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button>
+        </div>
+        <input type="hidden" name="event_id">
+        <label>Event name<input name="title" maxlength="120" required placeholder="e.g. Product & Design Summit"></label>
+        <label>Description<textarea name="description" rows="3" maxlength="3000" placeholder="What should attendees know?"></textarea></label>
+        <div class="form-row">
+          <label>Venue<input name="venue" maxlength="160" required placeholder="City, venue or online"></label>
+          <label>Date &amp; time<input name="event_date" type="datetime-local" required></label>
+        </div>
+        <div class="form-row">
+          <label>Capacity<input name="capacity" type="number" min="1" required></label>
+          <label>Visibility<select name="status"><option value="draft">Draft</option><option value="published">Published</option><option value="cancelled">Cancelled</option></select></label>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="button button-quiet" data-close-dialog>Keep browsing</button>
+          <button type="submit" class="button button-primary">Save event</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
